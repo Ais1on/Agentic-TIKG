@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-tikg"
+version = "0.1.0"
+description = "Agentic Threat Intelligence Knowledge Graph framework"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Agentic TIKG Team" }]
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "langgraph>=0.2.40",
+  "langchain-core>=0.3.20",
+  "neo4j>=5.26",
+  "requests>=2.32",
+  "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+agentic-tikg = "agentic_tikg.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"
